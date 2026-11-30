@@ -37,6 +37,10 @@ jobs:
               echo "Publishing Ticf-api Package"
               cd ./ticf-api
               ;;
+            *)
+              echo "Unexpected package selection: '${{github.event.inputs.environment}}'" >&2
+              exit 1
+              ;;
           esac
 
           echo @govuk-one-login:https://npm.pkg.github.com/ > .npmrc
